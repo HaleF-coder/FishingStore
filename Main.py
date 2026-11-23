@@ -104,6 +104,50 @@ def record_sale():
     else:
         print("Product not found in inventory.")
 
+# This function displays a summary of all recorded sales.
+def sales_report():
+    print("\n===== FISHING STORE SALES REPORT =====")
+
+    if len(sales) == 0:
+        print("No sales have been recorded yet.")
+
+    else:
+        total_revenue = 0
+        total_units = 0
+        product_sales = {}
+
+        for sale in sales:
+            total_revenue = total_revenue + sale["total"]
+            total_units = total_units + sale["qty"]
+
+            item = sale["item"]
+
+            if item in product_sales:
+                product_sales[item] = product_sales[item] + sale["qty"]
+            else:
+                product_sales[item] = sale["qty"]
+
+        number_sales = len(sales)
+        average_sale = total_revenue / number_sales
+
+        best_seller = ""
+        highest_sales = 0
+
+        for item in product_sales:
+            if product_sales[item] > highest_sales:
+                highest_sales = product_sales[item]
+                best_seller = item
+
+        print("Number of Sales:", number_sales)
+        print("Total Units Sold:", total_units)
+        print("Total Revenue: $", round(total_revenue, 2))
+        print("Average Sale: $", round(average_sale, 2))
+        print("Best-Selling Product:", best_seller)
+
+        print("\n===== SALES BY PRODUCT =====")
+
+        for item in product_sales:
+            print(item, ":", product_sales[item], "units sold")
 
 # This function displays the main menu options.
 def show_menu():
@@ -115,6 +159,7 @@ def show_menu():
     print("5. Sales report with charts")
     print("6. Run 30-day simulation")
     print("7. Save and exit")
+    print("8. View sales report")
 
 # This function displays every fishing product and its details.
 def view_inventory():
@@ -186,6 +231,9 @@ def main():
 
         elif choice == "6":
             print("Coming soon")
+
+        elif choice == "8":
+            sales_report()
 
         else:
             print("Invalid choice. Please select an option from 1 to 7.")
