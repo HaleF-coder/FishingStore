@@ -25,14 +25,15 @@ Menu Options:
 9. View sales charts
 
 Files:
-- `Main.py` - Main Python program
-- `inventory.csv` - Stores inventory data
-- `sales.csv` - Stores sales transactions
-- `product_sales.png` - Bar chart showing units sold by product
-- `daily_revenue.png` - Line chart showing daily sales revenue
+- `main.py` - Runs the main menu and connects the program modules.
+- `inventory.py` - Loads, saves, displays, and updates inventory and sales transactions.
+- `reports.py` - Generates the sales report and creates sales charts.
+- `inventory.csv` - Stores inventory data.
+- `sales.csv` - Stores sales transactions.
+- `product_sales.png` - Bar chart showing units sold by product.
+- `daily_revenue.png` - Line chart showing daily sales revenue.
 
 Charts:
-
 ### Product Sales
 ![Bar chart showing units sold by product](product_sales.png)
 
