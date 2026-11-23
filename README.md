@@ -21,13 +21,26 @@ Menu Options:
 5. Sales report with charts
 6. Run 30-day simulation
 7. Save and exit
+8. View sales report
+9. View sales charts
 
 Files:
-Main.py - Runs the menu and main program.
+- `Main.py` - Main Python program
+- `inventory.csv` - Stores inventory data
+- `sales.csv` - Stores sales transactions
+- `product_sales.png` - Bar chart showing units sold by product
+- `daily_revenue.png` - Line chart showing daily sales revenue
 
-inventory.csv - Stores fishing product information, prices, quantities, and reorder levels.
+Charts:
 
-sales.csv - Stores recorded sales transactions.
+### Product Sales
+![Bar chart showing units sold by product](product_sales.png)
 
+This chart compares the number of units sold for each fishing product.
+
+### Daily Revenue
+![Line chart showing daily sales revenue](daily_revenue.png)
+
+This chart shows how the store's sales revenue changes over time.
 Author:
 Hale Farniok

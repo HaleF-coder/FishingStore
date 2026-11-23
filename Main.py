@@ -1,4 +1,5 @@
 import csv
+import matplotlib.pyplot as plt
 
 # Stores the fishing products, prices, quantities, and reorder levels.
 inventory = {}
@@ -149,6 +150,61 @@ def sales_report():
         for item in product_sales:
             print(item, ":", product_sales[item], "units sold")
 
+# This function creates charts showing fishing store sales.
+def sales_charts():
+    if len(sales) == 0:
+        print("No sales data available to create charts.")
+        return
+
+    product_sales = {}
+    daily_revenue = {}
+
+    for sale in sales:
+        item = sale["item"]
+        qty = sale["qty"]
+        date = sale["date"]
+        total = sale["total"]
+
+        if item in product_sales:
+            product_sales[item] = product_sales[item] + qty
+        else:
+            product_sales[item] = qty
+
+        if date in daily_revenue:
+            daily_revenue[date] = daily_revenue[date] + total
+        else:
+            daily_revenue[date] = total
+
+    # Create a bar chart showing units sold by product.
+    plt.figure()
+    plt.bar(product_sales.keys(), product_sales.values())
+    plt.title("Fishing Products Sold")
+    plt.xlabel("Product")
+    plt.ylabel("Units Sold")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.savefig("product_sales.png")
+    plt.show()
+
+    # Create a line chart showing revenue by date.
+    dates = sorted(daily_revenue.keys())
+    revenue = []
+
+    for date in dates:
+        revenue.append(daily_revenue[date])
+
+    plt.figure()
+    plt.plot(dates, revenue, marker="o")
+    plt.title("Daily Fishing Store Revenue")
+    plt.xlabel("Date")
+    plt.ylabel("Revenue ($)")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.savefig("daily_revenue.png")
+    plt.show()
+
+    print("Charts saved successfully.")
+
 # This function displays the main menu options.
 def show_menu():
     print("\n===== FISHING STORE INVENTORY MANAGER =====")
@@ -160,6 +216,7 @@ def show_menu():
     print("6. Run 30-day simulation")
     print("7. Save and exit")
     print("8. View sales report")
+    print("9. View sales charts")
 
 # This function displays every fishing product and its details.
 def view_inventory():
@@ -235,8 +292,11 @@ def main():
         elif choice == "8":
             sales_report()
 
+        elif choice == "9":
+            sales_charts()
+
         else:
-            print("Invalid choice. Please select an option from 1 to 7.")
+            print("Invalid choice. Please select an option from 1 to 9.")
 
 
 load_inventory()
