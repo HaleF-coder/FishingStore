@@ -1,19 +1,27 @@
-Fishing Store Inventory Manager
+# Fishing Store Inventory Manager
 
-Business Problem:
+## Business Problem
+
 A small fishing store often runs out of popular fishing products during busy periods. The manager needs a simple way to track inventory and determine when products should be restocked.
 
-Business Question:
+## Business Question
+
 What reorder level should the store use to reduce how often popular fishing products run out of stock?
 
-How to RUn:
+## How to Run
+
 1. Open the project folder in VS Code.
+2. Open the terminal.
+3. Run the program using:
 
-2. Run Main.py in the terminal using python Main.py.
+   ```powershell
+   python main.py
+   ```
 
-3. Choose an option from the menu.
+4. Choose an option from the menu.
 
-Menu Options:
+## Menu Options
+
 1. View inventory
 2. Add or restock an item
 3. Record a sale
@@ -24,24 +32,86 @@ Menu Options:
 8. View sales report
 9. View sales charts
 
-Files:
+## Project Files
+
 - `main.py` - Runs the main menu and connects the program modules.
 - `inventory.py` - Loads, saves, displays, and updates inventory and sales transactions.
 - `reports.py` - Generates the sales report and creates sales charts.
+- `simulation.py` - Runs inventory simulations and compares different reorder levels.
 - `inventory.csv` - Stores inventory data.
 - `sales.csv` - Stores sales transactions.
 - `product_sales.png` - Bar chart showing units sold by product.
 - `daily_revenue.png` - Line chart showing daily sales revenue.
+- `simulation_results.png` - Bar chart comparing average stockout days for different reorder levels.
 
-Charts:
+## Sales Charts
+
 ### Product Sales
+
 ![Bar chart showing units sold by product](product_sales.png)
 
 This chart compares the number of units sold for each fishing product.
 
 ### Daily Revenue
+
 ![Line chart showing daily sales revenue](daily_revenue.png)
 
 This chart shows how the store's sales revenue changes over time.
-Author:
+
+## Inventory Simulation
+
+### Business Question
+
+What reorder level should the store use to reduce how often popular fishing products run out of stock?
+
+### Simulation Setup
+
+The simulation models one popular fishing product over a 30-day period. It uses random daily customer demand to represent changes in how many units customers purchase.
+
+The simulation uses the following assumptions:
+
+- Starting inventory: 20 units
+- Daily customer demand: Randomly between 1 and 6 units
+- Restock order quantity: 20 units
+- Delivery time: 3 days
+- Simulation period: 30 days
+- Number of trials: 1,000 for each reorder level
+- Reorder levels tested: 5, 10, 15, and 20, and 25 units
+
+### Measurement
+
+The simulation measures the average number of days per 30-day period when the store cannot meet customer demand because it does not have enough inventory.
+
+The business goal is to average fewer than one out-of-stock day per month.
+
+### Simulation Results
+
+One simulation run produced the following results:
+
+| Reorder Level | Average Out-of-Stock Days |
+|---:|---:|
+| 5 | 5.29 |
+| 10 | 1.31 |
+| 15 | 0.03 |
+| 20 | 0.00 |
+| 25 | 0.00 |
+
+### Simulation Chart
+
+![Bar chart comparing average stockout days by reorder level](simulation_results.png)
+
+This chart compares the average number of out-of-stock days for each reorder level across 1,000 trials.
+
+### Recommendation
+
+Based on these results, the recommended reorder level is **15 units**. This is the lowest reorder level tested that meets the business goal of averaging fewer than one out-of-stock day per month.
+
+Increasing the reorder level to 20 or 25 units produced no meaningful improvement in stockouts during this run. Using a reorder level of 15 may help the store avoid unnecessary inventory while still reducing the chance of running out of popular products.
+
+### Assumptions and Limitations
+
+The simulation assumes daily customer demand is randomly distributed between 1 and 6 units, restock orders always contain 20 units, and deliveries always take 3 days. Actual customer demand and delivery times may vary. The simulation measures stockouts but does not calculate ordering costs or inventory storage costs, so the recommendation focuses on product availability rather than total business costs.
+
+## Author
+
 Hale Farniok
