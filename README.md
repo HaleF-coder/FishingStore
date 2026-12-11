@@ -28,13 +28,13 @@ What reorder level should the store use to reduce how often popular fishing prod
 
 8. Start the program by running `py main.py` in the terminal.
 9. The main menu will appear with seven options:
-   - View inventory
-   - Add or restock an item
-   - Record a sale
-   - Show low-stock alerts
-   - Sales report with charts
-   - Run 30-day simulation
-   - Save and exit
+   1. View inventory
+   2. Add or restock an item
+   3. Record a sale
+   4. Show low-stock alerts
+   5. Sales report with charts
+   6. Run 30-day simulation
+   7. Save and exit
 10. Enter the number of the option you want to use and follow the prompts.
 11. Choose option 7 when finished. The program will save inventory and sales data to the CSV files before exiting.
 
