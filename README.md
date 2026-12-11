@@ -10,15 +10,33 @@ What reorder level should the store use to reduce how often popular fishing prod
 
 ## How to Run
 
-1. Open the project folder in VS Code.
-2. Open the terminal.
-3. Run the program using:
+### Requirements
+- Python 3 installed
+- Git installed
 
-   ```powershell
-   python main.py
-   ```
+### Installation
 
-4. Choose an option from the menu.
+1. Open the GitHub repository.
+2. Click the green **Code** button, select **HTTPS**, and copy the repository URL.
+3. Open PowerShell or a terminal.
+4. Navigate to the folder where you want to save the project.
+5. Clone the repository using `git clone https://github.com/HaleF-coder/FishingStore`.
+6. Navigate into the cloned project folder using `cd FishingStore`.
+7. Install Matplotlib using `py -m pip install matplotlib`.
+
+### Running the Application
+
+8. Start the program by running `py main.py` in the terminal.
+9. The main menu will appear with seven options:
+   - View inventory
+   - Add or restock an item
+   - Record a sale
+   - Show low-stock alerts
+   - Sales report with charts
+   - Run 30-day simulation
+   - Save and exit
+10. Enter the number of the option you want to use and follow the prompts.
+11. Choose option 7 when finished. The program will save inventory and sales data to the CSV files before exiting.
 
 ## Menu Options
 
@@ -29,8 +47,6 @@ What reorder level should the store use to reduce how often popular fishing prod
 5. Sales report with charts
 6. Run 30-day simulation
 7. Save and exit
-8. View sales report
-9. View sales charts
 
 ## Project Files
 
@@ -43,18 +59,19 @@ What reorder level should the store use to reduce how often popular fishing prod
 - `product_sales.png` - Bar chart showing units sold by product.
 - `daily_revenue.png` - Line chart showing daily sales revenue.
 - `simulation_results.png` - Bar chart comparing average stockout days for different reorder levels.
+- `.gitignore` - Prevents unnecessary files from being included in the GitHub repository.
 
 ## Sales Charts
 
 ### Product Sales
 
-![Bar chart showing units sold by product](product_sales.png)
+![Product Sales](product_sales.png)
 
 This chart compares the number of units sold for each fishing product.
 
 ### Daily Revenue
 
-![Line chart showing daily sales revenue](daily_revenue.png)
+![Daily Revenue](daily_revenue.png)
 
 This chart shows how the store's sales revenue changes over time.
 
@@ -98,7 +115,7 @@ One simulation run produced the following results:
 
 ### Simulation Chart
 
-![Bar chart comparing average stockout days by reorder level](simulation_results.png)
+![Simulation Results](simulation_results.png)
 
 This chart compares the average number of out-of-stock days for each reorder level across 1,000 trials.
 
